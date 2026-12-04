@@ -91,8 +91,5 @@ def group_of(name):
             if cand.startswith(key):
                 prov, city = geo[key]
                 return f"{prov}·{city}"
-    if NATIONAL_KW.search(name) or any(name.startswith(p) for p in PROVINCES):
-        return "全国/卫视"
-    if GENERIC_KW.search(name):
-        return "全国/通用频道"
-    return "其他/未识别"
+    # 识别不到具体地名的（全国频道/卫视/通用名/乱码）统一归入「其他」
+    return "其他"
