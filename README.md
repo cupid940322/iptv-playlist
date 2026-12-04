@@ -129,6 +129,30 @@ https://cdn.jsdelivr.net/gh/cupid940322/iptv-playlist@main/jiangsu-mobile.m3u8
 
 来自 [cicivi/jsyd-iptv](https://github.com/cicivi/jsyd-iptv)（高频维护），魔百盒 `ott.mobaibox.com` 直连，含央视/卫视/江苏省内/NewTV/4K8K/广播。**仅限江苏移动网络**播放。
 
+### 7. 中国地方台（按地级市分组，994 个）
+
+与第 3 项同源，但按**地级市**重新分组（170+ 个分组），方便按城市查找：
+
+```
+https://raw.githubusercontent.com/cupid940322/iptv-playlist/main/china-local-by-city.m3u8
+```
+
+加速链接：
+
+```
+https://gh-proxy.com/https://raw.githubusercontent.com/cupid940322/iptv-playlist/main/china-local-by-city.m3u8
+```
+
+或 jsDelivr CDN：
+
+```
+https://cdn.jsdelivr.net/gh/cupid940322/iptv-playlist@main/china-local-by-city.m3u8
+```
+
+分组格式 `省·地级市`（如 `江苏省·无锡`、`山东省·潍坊`、`浙江省·杭州`），
+县级台自动归入所属地级市（寿光/青州/诸城 → 潍坊，江阴/张家港/昆山 → 无锡/苏州）。
+省级/全国频道归「全国/卫视」「全国/通用频道」。
+
 ## 自动更新说明
 
 | 文件 | 数据来源 | 更新时间（北京时间） |
@@ -136,6 +160,7 @@ https://cdn.jsdelivr.net/gh/cupid940322/iptv-playlist@main/jiangsu-mobile.m3u8
 | `result.m3u8` / `result.m3u` | Guovin/iptv-api 官方 | 每天 9:17 |
 | `china.m3u8` / `china.m3u` | eja.tv 中国区 | 每天 9:47 |
 | `china-local.m3u8` / `china-local.m3u` | iptv-search.com 中国地方台 | 每天 10:07 |
+| `china-local-by-city.m3u8` / `.m3u` | 同上，按地级市分组 | 每天 11:47 |
 | `jiangsu-multicast.m3u8` / `.m3u` | 老张的EPG 江苏组播 | 每天 10:37 |
 | `jiangsu-unicom.m3u8` / `.m3u` | 恩山论坛 江苏联通 OTT 单播 | 每天 11:07 |
 | `jiangsu-mobile.m3u8` / `.m3u` | cicivi/jsyd-iptv 江苏移动 | 每天 11:27 |
@@ -151,4 +176,5 @@ https://cdn.jsdelivr.net/gh/cupid940322/iptv-playlist@main/jiangsu-mobile.m3u8
 - `jiangsu-multicast.m3u8` 由 [scripts/jiangsu_multicast_scraper.py](scripts/jiangsu_multicast_scraper.py) 抓取生成
 - `jiangsu-unicom.m3u8` 由 [scripts/jiangsu_unicom_scraper.py](scripts/jiangsu_unicom_scraper.py) 抓取生成
 - `jiangsu-mobile.m3u8` 由 [scripts/jiangsu_mobile_scraper.py](scripts/jiangsu_mobile_scraper.py) 同步生成
+- `china-local-by-city.m3u8` 由 [scripts/china_local_by_city.py](scripts/china_local_by_city.py) + [scripts/geo_group.py](scripts/geo_group.py) 生成（行政区划数据 `scripts/adcodes.csv`）
 - 更新记录见提交历史

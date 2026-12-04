@@ -14,6 +14,8 @@ import time
 import urllib.request
 import uuid
 
+from geo_group import group_of  # 按地级市分组
+
 SITE = "https://iptv-search.com"
 CATEGORY_PATH = "/category/%E4%B8%AD%E5%9B%BD%E5%9C%B0%E6%96%B9%E5%8F%B0"  # 中国地方台
 HEADERS = {
@@ -102,13 +104,14 @@ def main():
     stamp = time.strftime("%Y-%m-%d %H:%M:%S")
     lines = [
         "#EXTM3U",
-        f"# 抓取自 iptv-search.com 中国地方台，更新时间: {stamp}",
+        f"# 抓取自 iptv-search.com 中国地方台（按地级市分组），更新时间: {stamp}",
     ]
     for c in channels_cache:
         attrs = f'tvg-name="{c["name"]}"'
         if c["logo"]:
             attrs += f' tvg-logo="{c["logo"]}"'
-        lines.append(f'#EXTINF:-1 {attrs} group-title="🇨🇳中国地方台",{c["name"]}')
+        group = group_of(c["name"])
+        lines.append(f'#EXTINF:-1 {attrs} group-title="{group}",{c["name"]}')
         lines.append(f"{SITE}/live/fav/{token}/{c['hash']}")
 
     content = "\n".join(lines) + "\n"

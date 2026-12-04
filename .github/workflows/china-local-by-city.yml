@@ -1,0 +1,39 @@
+name: Auto update China local playlist (by city)
+
+on:
+  schedule:
+    - cron: '47 3 * * *'  # UTC 3:47 = 北京时间每天早上 11:47（非整点，减少调度延迟）
+  workflow_dispatch:     # 支持手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Scrape and group by city
+        run: |
+          cd scripts
+          python3 china_local_by_city.py
+          cd ..
+          head -3 china-local-by-city.m3u8
+
+      - name: Commit if changed
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add china-local-by-city.m3u8 china-local-by-city.m3u
+          if git diff --cached --quiet; then
+            echo "内容无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "自动更新中国地方台(按地级市分组): $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
+          echo "已提交更新"
