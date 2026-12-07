@@ -98,8 +98,13 @@ def main():
         return 1
 
     if not all_channels:
-        print("ERROR: 未抓取到任何频道", file=sys.stderr)
-        sys.exit(1)
+        # eja.tv 中国区可能临时空窗（站点调整/分类失效）。此时保留上次结果，
+        # 让工作流正常结束，避免因数据源临时无频道而误报失败。
+        if os.path.exists("china.m3u8"):
+            print("WARN: eja.tv 中国区当前无频道；保留上次结果，本次跳过")
+            return 0
+        print("ERROR: 未抓取到任何频道且无历史文件", file=sys.stderr)
+        return 1
 
     lines = [
         "#EXTM3U",
